@@ -1,0 +1,43 @@
+catalog: postgres_sales_lakehouse
+
+schema: postgres_silver
+
+source: postgres_sales_lakehouse.postgres_bronze
+
+tables:
+  cidades:
+    source: postgres_sales_lakehouse.postgres_bronze.cidades
+    primary_key: id_cidades
+    incremental_column: data_atualizacao
+
+  clientes:
+    source: postgres_sales_lakehouse.postgres_bronze.clientes
+    primary_key: id_clientes
+    incremental_column: data_atualizacao
+
+  concessionarias:
+    source: postgres_sales_lakehouse.postgres_bronze.concessionarias
+    primary_key: id_concessionarias
+    incremental_column: data_atualizacao
+
+  estados:
+    source: postgres_sales_lakehouse.postgres_bronze.estados
+    primary_key: id_estados
+    incremental_column: data_atualizacao
+
+  veiculos:
+    source: postgres_sales_lakehouse.postgres_bronze.veiculos
+    primary_key: id_veiculos
+    incremental_column: data_atualizacao
+
+  vendedores:
+    source: postgres_sales_lakehouse.postgres_bronze.vendedores
+    primary_key: id_vendedores
+    incremental_column: data_atualizacao
+
+  vendas:
+    source: postgres_sales_lakehouse.postgres_bronze.vendas
+    primary_key: id_vendas
+    incremental_column: data_atualizacao
+
+
