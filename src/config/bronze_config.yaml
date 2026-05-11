@@ -1,0 +1,43 @@
+catalog: postgres_sales_lakehouse
+
+schema: postgres_bronze
+
+paths:
+  landing: /Volumes/postgres_sales_lakehouse/postgres_landing/landing
+  checkpoint: /Volumes/postgres_sales_lakehouse/postgres_landing/landing/checkpoint/autoloader
+
+tables:
+  cidades:
+    path: cidades
+    primary_key: id_cidades
+    incremental_column: data_atualizacao
+
+  clientes:
+    path: clientes
+    primary_key: id_clientes
+    incremental_column: data_atualizacao
+
+  concessionarias:
+    path: concessionarias
+    primary_key: id_concessionarias
+    incremental_column: data_atualizacao
+
+  estados:
+    path: estados
+    primary_key: id_estados
+    incremental_column: data_atualizacao
+
+  veiculos:
+    path: veiculos
+    primary_key: id_veiculos
+    incremental_column: data_atualizacao
+
+  vendedores:
+    path: vendedores
+    primary_key: id_vendedores
+    incremental_column: data_atualizacao
+
+  vendas:
+    path: vendas
+    primary_key: id_vendas
+    incremental_column: data_atualizacao
